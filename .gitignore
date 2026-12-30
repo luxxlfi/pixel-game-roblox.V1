@@ -1,0 +1,8 @@
+# Demo Roblox, bisa di-download ulang
+/referensi/
+
+# Hasil build dan file sementara
+*.rbxl
+*.rbxlx
+*.lock
+sourcemap.json
