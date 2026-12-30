@@ -223,6 +223,7 @@ Angka level di tabel ini masih perkiraan dan akan disesuaikan setelah game bisa 
 - Gambar dunia memakai aset dari place demo 2.5D Roblox. Aset itu berstatus Open Use, jadi boleh dipakai di game sendiri.
 - Suara dicari sendiri dari koleksi gratis di Roblox.
 - Karakter menyusul, belum dikerjakan.
+- Daftar lengkap aset yang dibutuhkan ada di `ASET.md`.
 
 ## Yang masih harus diputuskan
 
