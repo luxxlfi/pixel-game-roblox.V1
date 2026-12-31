@@ -1,20 +1,22 @@
 # Daftar Aset
 
-Terakhir diperbarui: 30 Desember 2026
+Terakhir diperbarui: 31 Desember 2026
 
 Jumlah gambar di bawah masih perkiraan. Aset yang sudah ada di demo 2.5D Roblox ditandai **demo**, jadi tidak perlu digambar.
 
 ## Aturan gambar
 
-Ukuran ini diambil dari sprite demo, supaya karakter kita cocok dengan dunianya.
+Gaya karakter mengacu ke game Eastward. Tinggi karakternya diukur dari screenshot resmi: sekitar 46 sampai 53 piksel untuk orang dewasa.
 
-- Kanvas karakter: 64x64 piksel per frame, latar transparan.
-- Tinggi karakter: sekitar 37 sampai 39 piksel. Telapak kaki ada di baris ke-61 dari atas.
+- Kanvas karakter: 96x96 piksel per frame, latar transparan.
+- Tinggi karakter: sekitar 50 piksel (karakter demo sekitar 38). Telapak kaki ada di baris ke-88 dari atas.
+- Ukuran satu piksel di dunia tetap sama seperti demo (0,1 stud), jadi piksel karakter dan dunia tidak belang. Tinggi karakter di game menjadi sekitar 5 stud.
 - Arah: depan, belakang, dan samping kiri. Samping kanan dibalik otomatis.
 - Animasi jalan: 6 frame, 8 frame per detik.
 - Gambar di ukuran asli. Memperbesar gambar dilakukan dengan script.
 - Tingkat alat (kayu sampai ghost ore) dan variasi warna dibuat dengan mengganti warna, bukan digambar ulang.
 - Badan dan outfit, kepala dan rambut, topi, dan alat disimpan di file terpisah.
+- Prompt AI untuk karakter ada di `PROMPT-KARAKTER.md`.
 
 ## Tahap 1: versi pertama
 
