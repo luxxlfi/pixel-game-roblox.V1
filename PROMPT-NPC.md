@@ -149,7 +149,7 @@ Use the attached image as the exact reference for the drawing style, pixel size,
 
 Pixel art NPC sheet for a 2D farming RPG. One original character shown three times in a single row, standing still in the same positions as the reference: front view, back view, and left side view (facing left). Same height in all three views, feet on the same ground line, nothing overlapping.
 
-Character: an elegant, eccentric tailor man. Tall swept-up silver hair, thin curled mustache. Fitted dark navy suit with a cream waistcoat, yellow measuring tape hanging evenly around the neck, pointed shoes. Body shape: very slim. Empty hands, arms relaxed.
+Character: a very stylish young fashion designer man, the best dressed person in town. Swept-back silver hair with short shaved sides, small round amber sunglasses, gold earrings on both ears. Long open cream coat reaching the knees, with wide lapels and black trim. Fitted black turtleneck, high-waisted wide-leg charcoal trousers with a gold belt buckle, polished black and white shoes. A yellow measuring tape hangs evenly around the neck like a scarf. Confident look with a slight smile. Body shape: tall and slim. Empty hands, arms relaxed.
 
 The three views must match each other: same hair, same clothes and same colors from the front, the back and the side.
 
