@@ -14,7 +14,7 @@ Tinggi NPC sekitar 122 piksel, mengikuti gaya gambar pandai besi. Monster memaka
 | 2 | Selesai | Pedagang toko umum | Jual bibit dan bahan dasar, beli barang pemain | `npc_pedagang.png` |
 | 3 | Selesai | Penjaga marketplace | Buka marketplace antar pemain | `npc_marketplace.png` |
 | 4 | Selesai | Kepala desa | Quest cerita, ngajarin pemain baru | `npc_kepala_desa.png` |
-| 5 | Belum | Petugas papan quest | Quest harian | `npc_quest.png` |
+| 5 | Selesai | Petugas papan quest | Quest harian | `npc_quest.png` |
 | 6 | Belum | Tukang kayu | Upgrade rumah dan kandang, jual peti, pagar, sprinkler | `npc_tukang_kayu.png` |
 | 7 | Belum | Peternak | Jual hewan dan pakan, beli balik hewan | `npc_peternak.png` |
 | 8 | Belum | Nelayan | Semua soal pancing dan ikan | `npc_nelayan.png` |
