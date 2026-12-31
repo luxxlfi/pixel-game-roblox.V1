@@ -131,7 +131,7 @@ Tanda yang dipakai:
 - Outfit, rambut, dan topi hanya untuk gaya. Kalau ada efek, hanya efek visual.
 - Pemain mendapat 2 outfit gratis di awal.
 - Outfit lain didapat dari membeli, crafting, atau hadiah quest NPC.
-- Gaya karakter mengacu ke game Eastward, dengan tinggi sekitar 50 piksel. Karakternya tetap orisinal.
+- Gaya karakter dan NPC mengikuti gambar pandai besi, dengan tinggi sekitar 122 piksel. Karakternya tetap orisinal.
 - Gambar karakter dipecah jadi tiga lapisan: badan dan outfit, kepala dan rambut, lalu topi.
 - Hanya lapisan badan yang digambar untuk setiap frame gerakan. Kepala, rambut, dan topi cukup digambar per arah hadap, lalu mengikuti posisi kepala.
 - Gambar dibuat untuk 3 arah: depan, belakang, dan samping. Arah kiri dibalik dari kanan.
@@ -222,7 +222,7 @@ Angka level di tabel ini masih perkiraan dan akan disesuaikan setelah game bisa 
 
 - Gambar dunia memakai aset dari place demo 2.5D Roblox. Aset itu berstatus Open Use, jadi boleh dipakai di game sendiri.
 - Suara dicari sendiri dari koleksi gratis di Roblox.
-- Karakter dibuat dengan AI. Prompt ada di `PROMPT-KARAKTER.md`.
+- Karakter dan NPC dibuat dengan AI. NPC dikerjakan dulu, karakter pemain belakangan. Prompt ada di `PROMPT-NPC.md` dan `PROMPT-KARAKTER.md`.
 - Daftar lengkap aset yang dibutuhkan ada di `ASET.md`.
 
 ## Yang masih harus diputuskan

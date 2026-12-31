@@ -2,7 +2,9 @@
 
 Terakhir diperbarui: 31 Desember 2026
 
-Prompt ditulis dalam bahasa Inggris karena AI gambar biasanya lebih nurut. Gayanya mengacu ke Eastward, tapi nama gamenya sengaja tidak ditulis supaya AI tidak meniru karakter aslinya. Karakter kita harus orisinal.
+Prompt ditulis dalam bahasa Inggris karena AI gambar biasanya lebih nurut. Karakter kita harus orisinal.
+
+**Prompt 1 sudah selesai.** Hasilnya ada di `aset-mentah/dasar-v1.png`. Setiap kali di bawah tertulis `dasar.png`, lampirkan file itu.
 
 ## Cara pakai
 
@@ -32,9 +34,9 @@ Pixel art character reference sheet for a 2D farming RPG. One original character
 
 Character: a young adult farmer with a completely bald, smooth head, no hair and no hat (hair is added later). Plain friendly face, light tan skin. Cream shirt with rolled-up sleeves, worn dark blue denim overalls, brown boots. Empty hands, arms relaxed and slightly away from the body.
 
-Proportions: stylized, about 2.5 heads tall, large head, narrow shoulders, slim limbs, slightly oversized hands and boots.
+Proportions: stylized, about 3.5 heads tall, slightly large head, slightly oversized hands and boots.
 
-Style: modern pixel art inspired by 16-bit games, with a nostalgic 1990s anime feeling. The figure is about 50 art pixels tall. Large, clearly visible square pixels, all the same size and aligned to one grid. Dark navy-purple outline, never pure black. Flat cel shading with only 2 or 3 tones per color, light from the upper left. Muted, slightly faded retro palette of warm browns, dusty blues and cream, 20 colors at most. Small simple eyes. No anti-aliasing, no blur, no gradients, no dithering.
+Style: modern pixel art inspired by 16-bit games, with a nostalgic 1990s anime feeling. The figure is about 120 art pixels tall. Large, clearly visible square pixels, all the same size and aligned to one grid. Dark navy-purple outline, never pure black. Flat cel shading with only 2 or 3 tones per color, light from the upper left. Muted, slightly faded retro palette of warm browns, dusty blues and cream, 20 colors at most. Small simple eyes. No anti-aliasing, no blur, no gradients, no dithering.
 
 Background: one flat solid magenta color, #FF00FF. No shadow, no floor, no text, no border. Do not use magenta, pure green or pure cyan anywhere on the character.
 ```

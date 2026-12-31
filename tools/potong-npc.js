@@ -69,6 +69,26 @@ function toPixels(img, gx, gy) {
 	return out;
 }
 
+// Membuang sisa warna magenta di piksel pinggir.
+function cleanEdge(img) {
+	const solid = (x, y) => x >= 0 && y >= 0 && x < img.w && y < img.h && img.data[(y * img.w + x) * 4 + 3] > 0;
+	for (let y = 0; y < img.h; y++) {
+		for (let x = 0; x < img.w; x++) {
+			if (!solid(x, y)) continue;
+			let edge = false;
+			for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (!solid(x + dx, y + dy)) edge = true;
+			if (!edge) continue;
+			const i = (y * img.w + x) * 4;
+			const spill = Math.min(img.data[i], img.data[i + 2]) - img.data[i + 1];
+			if (spill > 12) {
+				img.data[i] -= spill;
+				img.data[i + 2] -= spill;
+			}
+		}
+	}
+	return img;
+}
+
 function split(img) {
 	const filled = [];
 	for (let x = 0; x < img.w; x++) {
@@ -137,7 +157,7 @@ function process(file) {
 	const img = png.read(file);
 	const gx = findGrid(img, true);
 	const gy = findGrid(img, false);
-	return { gx, gy, views: split(toPixels(img, gx, gy)) };
+	return { gx, gy, views: split(cleanEdge(toPixels(img, gx, gy))) };
 }
 
 module.exports = { process, shrink };

@@ -6,17 +6,16 @@ Jumlah gambar di bawah masih perkiraan. Aset yang sudah ada di demo 2.5D Roblox 
 
 ## Aturan gambar
 
-Gaya karakter mengacu ke game Eastward. Tinggi karakternya diukur dari screenshot resmi: sekitar 46 sampai 53 piksel untuk orang dewasa.
+Gaya karakter mengikuti gambar pandai besi di `aset-mentah/npc_pandai_besi.png`. Pikselnya lebih halus daripada dunia demo, dan itu sudah dipilih.
 
-- Kanvas karakter: 96x96 piksel per frame, latar transparan.
-- Tinggi karakter: sekitar 50 piksel (karakter demo sekitar 38). Telapak kaki ada di baris ke-88 dari atas.
-- Ukuran satu piksel di dunia tetap sama seperti demo (0,1 stud), jadi piksel karakter dan dunia tidak belang. Tinggi karakter di game menjadi sekitar 5 stud.
+- Tinggi karakter dan NPC: sekitar 122 piksel (karakter demo sekitar 38). Di game tingginya sekitar 5 stud.
+- Kanvas karakter: 256x256 piksel per frame, latar transparan, supaya ayunan alat tidak terpotong.
 - Arah: depan, belakang, dan samping kiri. Samping kanan dibalik otomatis.
 - Animasi jalan: 6 frame, 8 frame per detik.
 - Gambar di ukuran asli. Memperbesar gambar dilakukan dengan script.
 - Tingkat alat (kayu sampai ghost ore) dan variasi warna dibuat dengan mengganti warna, bukan digambar ulang.
 - Badan dan outfit, kepala dan rambut, topi, dan alat disimpan di file terpisah.
-- Prompt AI untuk karakter ada di `PROMPT-KARAKTER.md`.
+- Prompt AI untuk karakter ada di `PROMPT-KARAKTER.md`, dan untuk NPC ada di `PROMPT-NPC.md`.
 
 ## Tahap 1: versi pertama
 
