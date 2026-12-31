@@ -162,16 +162,20 @@ Background: one flat solid magenta color, #FF00FF. No shadow, no floor, no text,
 
 Nama file: `npc_koki.png`
 
+Prompt ini memakai mode edit gambar, supaya hasilnya tetap mirip walaupun ganti AI. Untuk NPC lain, ganti saja bagian `New character`.
+
 ```text
-Use the attached image as the exact reference for the drawing style, pixel size, head size, layout and background. Draw a completely different character in the same style.
+Edit the attached image. Keep the same canvas size, the same flat magenta background #FF00FF, the same three positions (front view, back view, left side view facing left), the same head size, the same total height and the same ground line. Replace only the character with a new one.
 
-Pixel art NPC sheet for a 2D farming RPG. One original character shown three times in a single row, standing still in the same positions as the reference: front view, back view, and left side view (facing left). Same height in all three views, feet on the same ground line, nothing overlapping.
+New character: a big, jolly cook man. Tall puffy white chef hat, round red cheeks, small black goatee. White double-breasted chef jacket, red neckerchief, dark grey checkered trousers, black clogs. Body shape: very round and heavy, with a big belly and short legs, clearly wider than the original character. Empty hands, arms relaxed.
 
-Character: a jolly cook man. Tall puffy white chef hat, round red cheeks, small black goatee. White double-breasted chef jacket, red neckerchief, dark checkered trousers, black clogs. Body shape: big and round with a large belly. Empty hands, arms relaxed.
+Copy the drawing style of the attached image exactly:
+- Pixel grid: every art pixel is a perfect square and has the same size as in the attached image. All pixels line up on one single grid across the whole picture. Never mix different pixel sizes. The figure, including the hat, is about 120 art pixels tall.
+- Outline: thin dark maroon-brown line, 1 art pixel thick. Never pure black, never thicker.
+- Colors: warm, muted, slightly faded, with 3 tones per material and small pixel shading in the folds.
+- Face: same small eyes, simple nose and small mouth as in the attached image.
 
-The three views must match each other: same hair, same clothes and same colors from the front, the back and the side.
+The three views must match each other: same hat, same clothes and same colors from the front, the back and the side.
 
-Keep the same large crisp square pixels on one grid, dark outline, flat 2 or 3 tone shading and muted retro colors. No anti-aliasing, no blur, no gradients.
-
-Background: one flat solid magenta color, #FF00FF. No shadow, no floor, no text, no border. Do not use magenta, pink or purple anywhere on the character.
+Do not make it smoother, sharper or more cartoon-like than the attached image. No anti-aliasing, no blur, no gradients, no shadow, no floor, no text, no border. Do not use magenta, pink or purple on the character.
 ```
