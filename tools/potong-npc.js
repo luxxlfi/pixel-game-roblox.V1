@@ -153,19 +153,113 @@ function shrink(img, height) {
 	return out;
 }
 
+// Untuk gambar yang ukuran kotak pikselnya tidak rata.
+// Batas kotak ditempelkan ke garis warna terdekat, lalu diambil warna yang paling banyak.
+const NORMAL_HEIGHT = 122;
+const MIN_NEATNESS = 0.25;
+
+// Jumlah kotak dikunci, supaya tinggi semua tampilan tetap sama.
+function cutLines(edge, size) {
+	const n = edge.length;
+	const count = Math.max(1, Math.round(n / size));
+	const lo = Math.max(2, Math.floor(size * 0.65));
+	const hi = Math.ceil(size * 1.4);
+	const mean = edge.reduce((s, v) => s + v, 0) / n || 1;
+	const from = [];
+	let prev = new Float64Array(n + 1).fill(-Infinity);
+	prev[0] = 0;
+	for (let k = 1; k <= count; k++) {
+		const next = new Float64Array(n + 1).fill(-Infinity);
+		const back = new Int32Array(n + 1);
+		for (let i = lo; i <= n; i++) {
+			const gain = i < n ? Math.min(4, edge[i] / mean) : 0;
+			for (let step = lo; step <= hi && step <= i; step++) {
+				const off = (step - size) / size;
+				const v = prev[i - step] + gain - 12 * off * off;
+				if (v > next[i]) {
+					next[i] = v;
+					back[i] = i - step;
+				}
+			}
+		}
+		from.push(back);
+		prev = next;
+	}
+	const lines = [n];
+	for (let k = count - 1; k >= 0; k--) lines.unshift(from[k][lines[0]]);
+	return lines;
+}
+
+function rebuild(img) {
+	const solid = png.blank(img.w, img.h);
+	for (let i = 0; i < img.data.length; i += 4) {
+		const [r, g, b] = [img.data[i], img.data[i + 1], img.data[i + 2]];
+		if (!isMagenta(r, g, b)) solid.data.set([r, g, b, 255], i);
+	}
+	const figures = split(solid).filter((f) => f.h > img.h / 3);
+	const size = Math.max(...figures.map((f) => f.h)) / NORMAL_HEIGHT;
+	return figures.map((f) => {
+		const ex = new Float64Array(f.w);
+		const ey = new Float64Array(f.h);
+		for (let y = 1; y < f.h; y++) {
+			for (let x = 1; x < f.w; x++) {
+				const i = (y * f.w + x) * 4;
+				for (let c = 0; c < 4; c++) {
+					ex[x] += Math.abs(f.data[i + c] - f.data[i + c - 4]);
+					ey[y] += Math.abs(f.data[i + c] - f.data[i + c - f.w * 4]);
+				}
+			}
+		}
+		const lx = cutLines(ex, size);
+		const ly = cutLines(ey, size);
+		const out = png.blank(lx.length - 1, ly.length - 1);
+		for (let y = 0; y < out.h; y++) {
+			for (let x = 0; x < out.w; x++) {
+				const groups = [];
+				let empty = 0;
+				let all = 0;
+				for (let sy = ly[y]; sy < ly[y + 1]; sy++) {
+					for (let sx = lx[x]; sx < lx[x + 1]; sx++) {
+						const rim = sy === ly[y] || sy === ly[y + 1] - 1 || sx === lx[x] || sx === lx[x + 1] - 1;
+						const weight = rim ? 0.4 : 1;
+						const i = (sy * f.w + sx) * 4;
+						all += weight;
+						if (!f.data[i + 3]) {
+							empty += weight;
+							continue;
+						}
+						const c = [f.data[i], f.data[i + 1], f.data[i + 2]];
+						const g = groups.find((q) => Math.abs(q.c[0] - c[0]) + Math.abs(q.c[1] - c[1]) + Math.abs(q.c[2] - c[2]) < 60);
+						if (g) {
+							g.n += weight;
+							for (let k = 0; k < 3; k++) g.sum[k] += c[k] * weight;
+						} else groups.push({ c, n: weight, sum: c.map((v) => v * weight) });
+					}
+				}
+				if (empty > all / 2) continue;
+				groups.sort((a, b) => b.n - a.n);
+				out.data.set([...groups[0].sum.map((v) => Math.round(v / groups[0].n)), 255], (y * out.w + x) * 4);
+			}
+		}
+		return cleanEdge(out);
+	});
+}
+
 function process(file) {
 	const img = png.read(file);
 	const gx = findGrid(img, true);
 	const gy = findGrid(img, false);
-	return { gx, gy, views: split(cleanEdge(toPixels(img, gx, gy))) };
+	const neat = Math.min(gx.strength, gy.strength) >= MIN_NEATNESS;
+	return { gx, gy, neat, views: neat ? split(cleanEdge(toPixels(img, gx, gy))) : rebuild(img) };
 }
 
 module.exports = { process, shrink };
 
 if (require.main === module) {
 	const [file, dir, name, height] = globalThis.process.argv.slice(2);
-	const { gx, gy, views } = process(file);
+	const { gx, gy, neat, views } = process(file);
 	console.log(`kotak piksel ${gx.size.toFixed(2)} x ${gy.size.toFixed(2)}, kerapian ${gx.strength.toFixed(2)} dan ${gy.strength.toFixed(2)}`);
+	if (!neat) console.log("Kotak piksel tidak rata, grid disusun ulang. Cek hasilnya dengan mata.");
 	if (views.length !== 3) throw new Error(`Harus ada 3 tampilan, yang ketemu ${views.length}`);
 	fs.mkdirSync(dir, { recursive: true });
 	const tallest = Math.max(...views.map((v) => v.h));
