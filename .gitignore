@@ -6,3 +6,6 @@
 *.rbxlx
 *.lock
 sourcemap.json
+
+# Map game kita ikut disimpan di Git
+!/place/*.rbxl

@@ -30,6 +30,7 @@ Tanda yang dipakai:
 | 8 | RPG dan gua | Selesai |
 | 9 | Crafting dan quest NPC | Selesai |
 | 10 | Level dan tier | Selesai |
+| 11 | Map dan kamera | Dibahas |
 
 ## 1. Plot
 
@@ -59,7 +60,11 @@ Tanda yang dipakai:
 - Semua anggota boleh memindahkan apa saja, termasuk rumah dan kandang.
 - Semua anggota boleh memasukkan barang yang sudah ditaruh ke inventori, termasuk barang milik anggota lain.
 - Dua aturan di atas disengaja, supaya pemain tidak asal memilih orang untuk gabung.
-- Barang belum bisa diputar, karena setiap arah butuh gambar baru.
+- Barang 3D (furnitur, pagar, peti, bangku, lampu) bisa diputar per 90 derajat. Barang 2D (pohon, tanaman, bunga) tidak bisa.
+- Rumah dan kandang tetap menghadap depan, supaya pintunya selalu kelihatan.
+- Furnitur memakai aset 3D dari balok dengan material yang sama seperti rumah. Kursi dan kasur hanya pajangan sampai karakter punya pose duduk dan tidur.
+- Bagian dalam rumah adalah ruangan terpisah di server yang sama. Pemain masuk lewat pintu dan layar gelap sebentar. Ini masih percobaan.
+- Rumah tingkat 1 berukuran 6 x 4 kotak, dengan kasur, lemari, meja, dapur, dan peti. Ruangannya ada di `Plot.DalamRumah`, gambarnya di `aset/plot/rumah-dalam.jpg`.
 - Uang, level, dan baju juga ikut pemain. Tanaman yang sedang tumbuh, hewan, dan bangunan tetap di plot.
 - Sebelum pemilik menerima anggota baru, muncul peringatan bahwa anggota bisa memindahkan dan mengambil semua barang di plot.
 
@@ -216,6 +221,27 @@ Angka level di tabel ini masih perkiraan dan akan disesuaikan setelah game bisa 
 | 7. Obsidian | 60 | Alat obsidian |
 | 8. Ghost ore | 80 | Alat ghost ore |
 
+## 11. Map dan kamera
+
+**Sudah fix**
+
+- Kamera miring 25 derajat (demo 15,9), dan sedikit lebih dekat dari demo. Contohnya di `aset/kamera/kamera-25.jpg`.
+- Map demo tidak dipakai. Map kita dibuat ulang dari nol, karena demo itu RPG dan konsep game kita berbeda.
+- Kamera tetap menghadap satu arah, jadi semua bangunan menghadap kamera dan tidak ada benda tinggi di depan jalan atau lahan.
+- Aset demo (rumah, pohon, batu, pagar) tetap dipakai sebagai bahan, hanya susunannya yang baru.
+- Kota: alun-alun di tengah (kepala desa, papan quest), deretan toko di belakangnya, marketplace di kiri, peternak di kanan, laut dan nelayan di depan. Tidak ada monster di kota.
+- Kota kecil saja, dari ujung ke ujung sekitar 30 detik jalan kaki.
+- Susunan kota di atas dipakai dulu. Nanti user mengatur sendiri lewat Studio.
+- Map disimpan di file place, bukan di kode, supaya susunan yang diubah di Studio tidak tertimpa Rojo. Map plot ada di `place/Plot.rbxl`, dan gambarnya di `aset/plot/`.
+- Satu kotak lahan berukuran 4 stud.
+- Pohon yang menutupi pemain jadi tembus pandang.
+- Semua gambar 2D di dunia (pemain, NPC, pohon, batu) berdiri tegak dengan titik tengah di kaki, bukan menghadap kamera. Kalau tidak, pohon menutupi pemain yang berdiri di depannya dan kepala pemain masuk ke tembok.
+
+**Usulan**
+
+- Ada tiga map: kota, plot, dan gua.
+- Plot: rumah di tengah belakang, lahan di depannya, kolam di kanan, kandang di kiri, hutan dan batu di sekelilingnya, mulut gua di paling belakang, gerbang ke kota di depan.
+
 ## Aset
 
 **Sudah fix**
@@ -228,6 +254,8 @@ Angka level di tabel ini masih perkiraan dan akan disesuaikan setelah game bisa 
 ## Yang masih harus diputuskan
 
 - Aset karakter.
+- Susunan map plot (bab 11).
+- Apakah gua dan monster tetap ada, karena konsepnya bukan RPG seperti demo.
 
 ## Referensi
 
@@ -237,6 +265,6 @@ Angka level di tabel ini masih perkiraan dan akan disesuaikan setelah game bisa 
 
 ## Saran langkah pertama
 
-1. Salin place demo ke Roblox Studio dan ganti satu karakternya dulu, daripada mulai dari nol.
-2. Buat versi terkecil: satu karakter berjalan di satu plot, lalu bisa mencangkul, menanam, menyiram, dan memanen. Gambarnya sementara dulu sampai aset final ditentukan.
+1. Map plot versi awal sudah jadi dan sudah bisa dijalani (31 Desember 2026).
+2. Berikutnya: mencangkul, menanam, menyiram, dan memanen di plot itu. Gambarnya sementara dulu sampai aset final ditentukan.
 3. Tambahkan sistem lain satu per satu setelah versi terkecil itu enak dimainkan.

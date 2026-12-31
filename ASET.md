@@ -8,7 +8,7 @@ Jumlah gambar di bawah masih perkiraan. Aset yang sudah ada di demo 2.5D Roblox 
 
 Gaya karakter mengikuti gambar pandai besi di `aset-mentah/npc_pandai_besi.png`. Pikselnya lebih halus daripada dunia demo, dan itu sudah dipilih.
 
-- Tinggi karakter dan NPC: sekitar 122 piksel (karakter demo sekitar 38). Di game tingginya sekitar 5 stud.
+- Tinggi karakter dan NPC: sekitar 122 piksel (karakter demo sekitar 38). Di game tingginya 4 stud, hasil tes di kota demo: sejajar dengan warga demo dan pas dengan pintu 4,4 stud. Kepala desa dikecilkan 10%.
 - Kanvas karakter: 256x256 piksel per frame, latar transparan, supaya ayunan alat tidak terpotong.
 - Arah: depan, belakang, dan samping kiri. Samping kanan dibalik otomatis.
 - Animasi jalan: 6 frame, 8 frame per detik.

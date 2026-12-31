@@ -1,6 +1,5 @@
 --!strict
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Characters = require(script.Characters)
 
-local Tiers = require(ReplicatedStorage.Shared.Tiers)
-
-print(`[Server] Rojo tersambung, {#Tiers} tier terbaca`)
+Characters.start()
+require(script.Doors).start()

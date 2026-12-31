@@ -12,6 +12,9 @@
       "StarterPlayerScripts": {
         "Client": { "$path": "src/client" }
       }
+    },
+    "MaterialService": {
+      "Bahan": { "$path": "bahan/material" }
     }
   }
 }
