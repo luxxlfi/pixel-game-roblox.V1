@@ -1,0 +1,158 @@
+// Memotong gambar NPC dari AI menjadi sprite piksel asli.
+// Pakai: node tools/potong-npc.js <gambar.png> <folder hasil> <nama> [tinggi piksel]
+// Gambar harus berlatar magenta dan berisi 3 tampilan: depan, belakang, samping kiri.
+const fs = require("fs");
+const path = require("path");
+const png = require("./png");
+
+const VIEWS = ["depan", "belakang", "samping"];
+
+const isMagenta = (r, g, b) => r > 130 && b > 130 && g < Math.min(r, b) * 0.55 && Math.abs(r - b) < 90;
+
+// Mencari ukuran satu kotak piksel dan posisi awal grid pada satu sumbu.
+function findGrid(img, horizontal) {
+	const n = horizontal ? img.w : img.h;
+	const m = horizontal ? img.h : img.w;
+	const edge = new Float64Array(n);
+	for (let i = 1; i < n; i++) {
+		for (let j = 0; j < m; j++) {
+			const a = (horizontal ? j * img.w + i : i * img.w + j) * 4;
+			const b = a - (horizontal ? 4 : img.w * 4);
+			for (let c = 0; c < 3; c++) edge[i] += Math.abs(img.data[a + c] - img.data[b + c]);
+		}
+	}
+	const total = edge.reduce((s, v) => s + v, 0);
+	const test = (p) => {
+		let re = 0;
+		let im = 0;
+		for (let i = 1; i < n; i++) {
+			const angle = (2 * Math.PI * i) / p;
+			re += edge[i] * Math.cos(angle);
+			im += edge[i] * Math.sin(angle);
+		}
+		return { size: p, strength: Math.hypot(re, im) / total, start: ((Math.atan2(im, re) / (2 * Math.PI)) * p + p) % p };
+	};
+	let best = { strength: 0 };
+	for (let p = 3; p <= 24; p += 0.01) {
+		const t = test(p);
+		if (t.strength > best.strength) best = t;
+	}
+	for (let p = best.size - 0.02; p <= best.size + 0.02; p += 0.0005) {
+		const t = test(p);
+		if (t.strength > best.strength) best = t;
+	}
+	return best;
+}
+
+const median = (list) => list.sort((a, b) => a - b)[list.length >> 1];
+
+// Satu kotak piksel di gambar AI menjadi satu piksel asli.
+function toPixels(img, gx, gy) {
+	const w = Math.floor((img.w - gx.start) / gx.size);
+	const h = Math.floor((img.h - gy.start) / gy.size);
+	const out = png.blank(w, h);
+	for (let y = 0; y < h; y++) {
+		for (let x = 0; x < w; x++) {
+			const rgb = [[], [], []];
+			for (let sy = 0.25; sy <= 0.75; sy += 0.125) {
+				for (let sx = 0.25; sx <= 0.75; sx += 0.125) {
+					const px = Math.floor(gx.start + (x + sx) * gx.size);
+					const py = Math.floor(gy.start + (y + sy) * gy.size);
+					const i = (py * img.w + px) * 4;
+					for (let c = 0; c < 3; c++) rgb[c].push(img.data[i + c]);
+				}
+			}
+			const [r, g, b] = rgb.map(median);
+			if (!isMagenta(r, g, b)) out.data.set([r, g, b, 255], (y * w + x) * 4);
+		}
+	}
+	return out;
+}
+
+function split(img) {
+	const filled = [];
+	for (let x = 0; x < img.w; x++) {
+		let n = 0;
+		for (let y = 0; y < img.h; y++) if (img.data[(y * img.w + x) * 4 + 3]) n++;
+		filled.push(n > 0);
+	}
+	const parts = [];
+	for (let x = 0, from = -1; x <= img.w; x++) {
+		if (filled[x] && from < 0) from = x;
+		if (!filled[x] && from >= 0) {
+			if (x - from > 5) parts.push([from, x]);
+			from = -1;
+		}
+	}
+	return parts.map(([x0, x1]) => {
+		let y0 = img.h;
+		let y1 = 0;
+		for (let y = 0; y < img.h; y++)
+			for (let x = x0; x < x1; x++)
+				if (img.data[(y * img.w + x) * 4 + 3]) {
+					y0 = Math.min(y0, y);
+					y1 = Math.max(y1, y + 1);
+				}
+		const out = png.blank(x1 - x0, y1 - y0);
+		for (let y = y0; y < y1; y++) img.data.copy(out.data, (y - y0) * out.w * 4, (y * img.w + x0) * 4, (y * img.w + x1) * 4);
+		return out;
+	});
+}
+
+// Mengecilkan sprite. Warna yang paling banyak di tiap kotak yang dipakai, supaya tidak buram.
+function shrink(img, height) {
+	const k = img.h / height;
+	const out = png.blank(Math.max(1, Math.round(img.w / k)), height);
+	for (let y = 0; y < out.h; y++) {
+		for (let x = 0; x < out.w; x++) {
+			const groups = [];
+			let empty = 0;
+			let all = 0;
+			for (let sy = Math.floor(y * k); sy < Math.min(img.h, Math.ceil((y + 1) * k)); sy++) {
+				for (let sx = Math.floor(x * k); sx < Math.min(img.w, Math.ceil((x + 1) * k)); sx++) {
+					const weight =
+						(Math.min(sx + 1, (x + 1) * k) - Math.max(sx, x * k)) * (Math.min(sy + 1, (y + 1) * k) - Math.max(sy, y * k));
+					if (weight <= 0) continue;
+					all += weight;
+					const i = (sy * img.w + sx) * 4;
+					if (!img.data[i + 3]) {
+						empty += weight;
+						continue;
+					}
+					const c = [img.data[i], img.data[i + 1], img.data[i + 2]];
+					const g = groups.find((q) => Math.abs(q.c[0] - c[0]) + Math.abs(q.c[1] - c[1]) + Math.abs(q.c[2] - c[2]) < 48);
+					if (g) g.n += weight;
+					else groups.push({ c, n: weight });
+				}
+			}
+			if (!all || empty > all / 2) continue;
+			groups.sort((a, b) => b.n - a.n);
+			out.data.set([...groups[0].c, 255], (y * out.w + x) * 4);
+		}
+	}
+	return out;
+}
+
+function process(file) {
+	const img = png.read(file);
+	const gx = findGrid(img, true);
+	const gy = findGrid(img, false);
+	return { gx, gy, views: split(toPixels(img, gx, gy)) };
+}
+
+module.exports = { process, shrink };
+
+if (require.main === module) {
+	const [file, dir, name, height] = globalThis.process.argv.slice(2);
+	const { gx, gy, views } = process(file);
+	console.log(`kotak piksel ${gx.size.toFixed(2)} x ${gy.size.toFixed(2)}, kerapian ${gx.strength.toFixed(2)} dan ${gy.strength.toFixed(2)}`);
+	if (views.length !== 3) throw new Error(`Harus ada 3 tampilan, yang ketemu ${views.length}`);
+	fs.mkdirSync(dir, { recursive: true });
+	const tallest = Math.max(...views.map((v) => v.h));
+	views.forEach((v, i) => {
+		const out = height ? shrink(v, Math.round((v.h / tallest) * Number(height))) : v;
+		const target = path.join(dir, `${name}_${VIEWS[i]}.png`);
+		png.write(target, out);
+		console.log(`${target}: ${out.w}x${out.h}`);
+	});
+}
