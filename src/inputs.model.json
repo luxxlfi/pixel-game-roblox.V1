@@ -1,0 +1,204 @@
+{
+  "className": "Folder",
+  "children": [
+    {
+      "name": "Gameplay",
+      "className": "InputContext",
+      "children": [
+        {
+          "name": "UseTool",
+          "className": "InputAction",
+          "properties": {
+            "Type": "Bool"
+          },
+          "children": [
+            {
+              "name": "Keyboard",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "E"
+              }
+            },
+            {
+              "name": "Mouse",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "MouseLeftButton"
+              }
+            },
+            {
+              "name": "Gamepad",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "ButtonX"
+              }
+            },
+            {
+              "name": "Touch",
+              "className": "InputBinding"
+            }
+          ]
+        },
+        {
+          "name": "ToggleBag",
+          "className": "InputAction",
+          "properties": {
+            "Type": "Bool"
+          },
+          "children": [
+            {
+              "name": "Keyboard",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "B"
+              }
+            },
+            {
+              "name": "Gamepad",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "ButtonY"
+              }
+            }
+          ]
+        },
+        {
+          "name": "CloseMenu",
+          "className": "InputAction",
+          "properties": {
+            "Type": "Bool"
+          },
+          "children": [
+            {
+              "name": "Gamepad",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "ButtonB"
+              }
+            }
+          ]
+        },
+        {
+          "name": "CycleSlot",
+          "className": "InputAction",
+          "properties": {
+            "Type": "Direction1D"
+          },
+          "children": [
+            {
+              "name": "Mouse",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "MouseWheel"
+              }
+            },
+            {
+              "name": "Gamepad",
+              "className": "InputBinding",
+              "properties": {
+                "Up": "ButtonR1",
+                "Down": "ButtonL1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pointer",
+          "className": "InputAction",
+          "properties": {
+            "Type": "ViewportPosition"
+          },
+          "children": [
+            {
+              "name": "Mouse",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "MousePosition"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slot1",
+          "className": "InputAction",
+          "properties": {
+            "Type": "Bool"
+          },
+          "children": [
+            {
+              "name": "Keyboard",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "One"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slot2",
+          "className": "InputAction",
+          "properties": {
+            "Type": "Bool"
+          },
+          "children": [
+            {
+              "name": "Keyboard",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "Two"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slot3",
+          "className": "InputAction",
+          "properties": {
+            "Type": "Bool"
+          },
+          "children": [
+            {
+              "name": "Keyboard",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "Three"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slot4",
+          "className": "InputAction",
+          "properties": {
+            "Type": "Bool"
+          },
+          "children": [
+            {
+              "name": "Keyboard",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "Four"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slot5",
+          "className": "InputAction",
+          "properties": {
+            "Type": "Bool"
+          },
+          "children": [
+            {
+              "name": "Keyboard",
+              "className": "InputBinding",
+              "properties": {
+                "KeyCode": "Five"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

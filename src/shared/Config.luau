@@ -16,4 +16,16 @@ return {
 
 	-- Satu kotak lahan, dalam stud.
 	TileSize = 4,
+
+	Shop = {
+		Reach = 10, -- jarak pemain ke NPC toko, dalam stud
+		StartMoney = 50,
+	},
+
+	Farming = {
+		Reach = 9, -- jarak pemain ke petak, dalam stud
+		WetHours = 4, -- sekali siram tahan segini
+		DryPenalty = 3, -- tanah kering tumbuh segini kali lebih lambat
+		StudioSpeed = 20, -- hanya di Studio: waktu tumbuh dipercepat supaya gampang dites
+	},
 }

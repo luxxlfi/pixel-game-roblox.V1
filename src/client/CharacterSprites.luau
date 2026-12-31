@@ -1,22 +1,24 @@
 --!strict
 -- Menggambar semua pemain sebagai sprite. Sementara memakai petani dari demo 2.5D sampai karakter kita jadi.
 -- Sprite berdiri tegak seperti pohon, bukan menghadap kamera, supaya kepalanya tidak masuk ke tembok di belakangnya.
--- Titik tengah kartunya ada di kaki, supaya urutannya benar terhadap pohon (lihat StandingCards).
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
-local Config = require(ReplicatedStorage.Shared.Config).Camera
+local SpriteCard = require(script.Parent.SpriteCard)
 
 -- Lembar gambar petani: baris FR (depan), BK (belakang), LS (kiri). Kanan adalah kiri yang dibalik.
 local CELL = 128 -- ukuran satu gambar di lembar, dalam piksel
 local STUDS = 6.4 -- ukuran satu gambar di dunia, dalam stud
 local FOOT = 61 / 64 -- letak kaki dari atas gambar
-local STRETCH = 1 / math.cos(math.rad(Config.Pitch)) -- kartu tegak terlihat lebih pendek dari kamera miring
 local IDLE = { image = "rbxassetid://73891110787475", frames = 1, fps = 1 }
 local WALK = { image = "rbxassetid://104063993995181", frames = 6, fps = 8 }
 local ROW = { Front = 0, Back = 1, Left = 2, Right = 2 }
-local BLOB = "rbxassetid://140533525703085"
+local DIRECTION: { [string]: Vector3 } = {
+	Front = Vector3.zAxis,
+	Back = -Vector3.zAxis,
+	Left = -Vector3.xAxis,
+	Right = Vector3.xAxis,
+}
 
 type Sprite = {
 	character: Model,
@@ -42,16 +44,6 @@ local function hide(item: Instance)
 	end
 end
 
--- Part tak terlihat yang hanya menjadi tempat gambar.
-local function holder(name: string, size: Vector3): Part
-	local part = Instance.new("Part")
-	part.Name = name
-	part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch, part.CastShadow = true, false, false, false, false
-	part.Transparency = 1
-	part.Size = size
-	return part
-end
-
 local function add(character: Model)
 	local root = character:WaitForChild("HumanoidRootPart", 10) :: BasePart?
 	local humanoid = character:WaitForChild("Humanoid", 10) :: Humanoid?
@@ -63,30 +55,10 @@ local function add(character: Model)
 	end
 	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 
-	local foot = holder("SpriteFoot", Vector3.new(2.2, 0.05, 1.2))
-	local blob = Instance.new("Decal")
-	blob.Face = Enum.NormalId.Top
-	blob.Texture = BLOB
-	blob.Color3 = Color3.new()
-	blob.Transparency = 0.5
-	blob.Parent = foot
-
-	local card = holder("SpriteCard", Vector3.new(STUDS, STUDS * STRETCH * 2, 0.05))
-	local gui = Instance.new("SurfaceGui")
-	gui.Name = "Sprite"
-	gui.Face = Enum.NormalId.Back -- sisi yang menghadap kamera
-	gui.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize
-	gui.CanvasSize = Vector2.new(CELL, CELL * 2)
-	gui.LightInfluence = 0.3
-	gui.Brightness = 0.45
-	gui.ResetOnSpawn = false
-	local label = Instance.new("ImageLabel")
-	label.BackgroundTransparency = 1
-	label.Position = UDim2.fromScale(0, (1 - FOOT) / 2) -- kaki tepat di tengah kartu
-	label.Size = UDim2.fromScale(1, 0.5)
-	label.ResampleMode = Enum.ResamplerMode.Pixelated
-	label.Parent = gui
-	gui.Parent = card
+	local foot = SpriteCard.shadow("SpriteFoot")
+	local card, frame = SpriteCard.new("SpriteCard", STUDS, STUDS, Vector2.new(CELL, CELL))
+	local label = SpriteCard.image(frame)
+	label.Position = UDim2.fromScale(0, 1 - FOOT) -- kaki tepat di tanah
 	foot.Parent = workspace
 	card.Parent = workspace
 
@@ -148,9 +120,24 @@ local function draw(sprite: Sprite, dt: number)
 		label.ImageRectSize = Vector2.new(CELL, CELL)
 	end
 	local feet = root.Position.Y - root.Size.Y / 2 - sprite.humanoid.HipHeight
-	sprite.card.CFrame = CFrame.new(root.Position.X, feet, root.Position.Z)
-	-- Bayangan sedikit di belakang kartu supaya selalu digambar lebih dulu.
-	sprite.foot.CFrame = CFrame.new(root.Position.X, feet + 0.06, root.Position.Z - 0.1)
+	local ground = Vector3.new(root.Position.X, feet, root.Position.Z)
+	sprite.card.CFrame = CFrame.new(ground)
+	sprite.foot.CFrame = CFrame.new(ground + SpriteCard.SHADOW_OFFSET)
+end
+
+-- Arah hadap pemain sendiri.
+function CharacterSprites.facing(): Vector3
+	local character = Players.LocalPlayer.Character
+	local sprite = character and sprites[character]
+	return DIRECTION[if sprite then sprite.facing else "Front"]
+end
+
+function CharacterSprites.face(direction: Vector3)
+	local character = Players.LocalPlayer.Character
+	local sprite = character and sprites[character]
+	if sprite then
+		sprite.facing = facingFor(direction, sprite.facing)
+	end
 end
 
 function CharacterSprites.start()

@@ -2,10 +2,8 @@
   "className": "MaterialVariant",
   "properties": {
     "BaseMaterial": "Grass",
-    "StudsPerTile": 25.6,
+    "StudsPerTile": 64,
     "MaterialPattern": "Regular",
-    "ColorMap": "rbxassetid://113029008166824",
-    "NormalMap": "rbxassetid://90037033477440",
-    "RoughnessMap": "rbxassetid://122162496534153"
+    "ColorMap": "rbxassetid://75565517565973"
   }
 }

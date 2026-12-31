@@ -39,9 +39,11 @@ Target: karakter bisa jalan, mencangkul, menanam, menyiram, dan panen di satu pl
 | [ ] Wortel: bibit, kecil, besar, matang | 4 tahap | 4 |
 | [ ] Kentang: bibit, kecil, besar, matang | 4 tahap | 4 |
 | [ ] Tanah dicangkul: kering dan basah | 2 | 2 |
-| [ ] Ikon: cangkul, penyiram, wortel, kentang, 2 bibit, koin | 7 | 7 |
+| [ ] Ikon: cangkul, penyiram, wortel, kentang, 2 bibit, tas, koin | 8 | 8 |
 
-Total tahap 1: sekitar 164 gambar. Dengan satu outfit saja, sekitar 110 gambar.
+Wortel, kentang, dan semua ikon di atas sudah punya **gambar sementara** 16x16 di `src/client/PixelArt.luau`. Game sudah bisa dimainkan, dan gambarnya tinggal diganti nanti.
+
+Total tahap 1: sekitar 165 gambar. Dengan satu outfit saja, sekitar 111 gambar.
 
 Dari **demo**: rumput, tanah, pohon, semak, bunga, pagar, batu, air, dan rumah petani.
 

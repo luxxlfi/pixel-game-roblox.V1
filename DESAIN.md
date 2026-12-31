@@ -83,6 +83,21 @@ Tanda yang dipakai:
 - Admin punya panel event yang berlaku untuk semua server.
 - Makin tinggi tingkat penyiram dan cangkul, makin luas areanya. Contoh: kayu 1 kotak, besi 3 kotak, emas 3x3.
 - Bibit dibeli dari NPC, dan jenisnya terbuka per tier.
+- Pemain mulai dengan 5 kotak di bawah layar dan 10 kotak di tas. Tas bisa diperbesar nanti lewat upgrade atau crafting.
+- Tas naik 5 kotak setiap kali diperbesar: 10, 15, 20, 25, lalu 30. Bayarnya pakai koin dan bahan.
+- Lahan awalnya tanah coklat polos. Setelah dicangkul berubah jadi tanah bergaris, dan semua petak menyambung jadi satu hamparan tanpa celah.
+
+**Usulan** (sudah jalan di `place/Plot.rbxl`, angkanya di `src/shared/Crops.luau` dan `Config.luau`)
+
+- Wortel matang 5 menit dan hasilnya 2. Kentang matang 15 menit dan hasilnya 3. Di Studio waktunya dipercepat 20 kali supaya gampang dites.
+- Setelah panen, tanahnya tetap tercangkul dan bisa langsung ditanami lagi.
+- Satu kotak muat 99 barang, alat 1 per kotak.
+- Ukuran tas disimpan di atribut pemain `KotakTas`, dan tampilannya sudah ikut menyesuaikan.
+- Kalau tas penuh, panen ditolak dan tanamannya tetap aman.
+- Pemain baru mulai dengan cangkul, penyiram, 20 bibit wortel, dan 10 bibit kentang.
+- Tombol: klik kiri atau E untuk memakai barang, 1 sampai 5 atau roda mouse untuk memilih, B untuk tas. Di HP ada tombol aksi di kanan layar.
+
+Belum ada: data pemain disimpan, cara memperbesar tas, bibit terbuka per tier, area alat yang lebih luas, dan larangan panen untuk pengunjung.
 
 ## 3. Alat dan ore
 
@@ -125,6 +140,22 @@ Tanda yang dipakai:
 - Menjual barang ke NPC juga hanya bisa di kota. Tidak ada kotak jual di plot.
 - Batas harga baja dan makanan buff dihitung dari harga bahannya: minimal sama dengan harga bahan, maksimal 2 kali harga bahan.
 - Baja mengikuti aturan tier (tier 4). Makanan buff bisa dibeli semua tier.
+
+**Usulan** (sudah jalan di `place/Plot.rbxl`, angkanya di `src/shared/Prices.luau` dan `Config.luau`)
+
+- Pemain baru mulai dengan 50 koin.
+- Harga awal di NPC:
+
+| Barang | Beli dari NPC | Jual ke NPC |
+|---|---|---|
+| Bibit wortel | 5 | 2 |
+| Bibit kentang | 12 | 5 |
+| Wortel | 20 | 10 |
+| Kentang | 28 | 14 |
+
+- Pedagang dan kiosnya **sementara** berdiri di plot, di folder `Workspace > Plot > Sementara`, karena map kota belum ada. Begitu kota jadi, keduanya pindah ke sana.
+
+Belum ada: marketplace, map kota, dan aturan tier saat membeli.
 
 ## 5. Kustomisasi karakter
 
@@ -234,6 +265,10 @@ Angka level di tabel ini masih perkiraan dan akan disesuaikan setelah game bisa 
 - Susunan kota di atas dipakai dulu. Nanti user mengatur sendiri lewat Studio.
 - Map disimpan di file place, bukan di kode, supaya susunan yang diubah di Studio tidak tertimpa Rojo. Map plot ada di `place/Plot.rbxl`, dan gambarnya di `aset/plot/`.
 - Satu kotak lahan berukuran 4 stud.
+- Rumput dan tanah memakai corak dari paket `honeybell-seaside-farm` (folder di sebelah proyek ini), 8 piksel per stud. Contohnya di `aset/plot/tanah-baru.jpg`.
+- Corak rumput dan jalan sudah di-upload ke Roblox dan dipasang di material `Kit_grass` dan `Kit_path`, jadi terlihat juga di mode edit Studio. Garis cangkul di lahan digambar saat main oleh `src/client/FieldView.luau`.
+- Paketnya berlisensi CC0, jadi bebas dipakai dan dibagikan. Catatannya di `bahan/honeybell/SUMBER.md`.
+- Sebelum game di-publish, nyalakan **Allow Mesh / Image APIs** di Experience Settings > Security. Tanpa itu, gambar yang dibuat lewat kode (lahan, tanaman, ikon, pedagang) tidak muncul.
 - Pohon yang menutupi pemain jadi tembus pandang.
 - Semua gambar 2D di dunia (pemain, NPC, pohon, batu) berdiri tegak dengan titik tengah di kaki, bukan menghadap kamera. Kalau tidak, pohon menutupi pemain yang berdiri di depannya dan kepala pemain masuk ke tembok.
 
