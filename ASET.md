@@ -61,7 +61,9 @@ Dari **demo**: rumput, tanah, pohon, semak, bunga, pagar, batu, air, dan rumah p
 | [ ] Ikon bahan: kayu, batu, arang, tembaga, besi, baja, telur, susu, wol, pakan | 10 | 10 |
 | [ ] Ikon alat: kapak, beliung, pancing | 3 | 3 |
 
-Dari **demo**: rumah kota, kincir, serta NPC pandai besi, tukang roti, dan penjaga penginapan.
+Dari **demo**: rumah kota dan kincir.
+
+NPC kota **sudah selesai**: 10 NPC, masing-masing 3 gambar, ada di folder `aset/npc`. Daftarnya ada di `PROMPT-NPC.md`.
 
 ## Tahap 3: gua
 
